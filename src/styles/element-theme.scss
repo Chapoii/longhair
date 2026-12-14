@@ -1,0 +1,221 @@
+// ==========================================
+// Element Plus 品牌 VI 深度定制
+// 将默认组件重塑为「MANE · 蓄」暗夜熔铜质感
+// ==========================================
+
+html.dark {
+  // 主色阶（熔岩铜）
+  --el-color-primary: #d4924e;
+  --el-color-primary-light-3: #dda467;
+  --el-color-primary-light-5: #e5b57f;
+  --el-color-primary-light-7: #8f6435;
+  --el-color-primary-light-8: #644727;
+  --el-color-primary-light-9: #2e2115;
+  --el-color-primary-dark-2: #b87a3b;
+
+  --el-color-success: #7d9b86;
+  --el-color-success-light-9: #1a231d;
+  --el-color-warning: #d9a05b;
+  --el-color-warning-light-9: #2a2115;
+  --el-color-danger: #c96a5a;
+  --el-color-danger-light-9: #2b1916;
+  --el-color-error: #c96a5a;
+  --el-color-error-light-9: #2b1916;
+  --el-color-info: #7e93b0;
+  --el-color-info-light-9: #1b2029;
+
+  // 背景与表面
+  --el-bg-color: #12151a;
+  --el-bg-color-page: #0b0d10;
+  --el-bg-color-overlay: #191d24;
+
+  // 文字
+  --el-text-color-primary: #f2efe9;
+  --el-text-color-regular: #c7ccd4;
+  --el-text-color-secondary: #a3aab5;
+  --el-text-color-placeholder: #6b7482;
+  --el-text-color-disabled: #4d5560;
+
+  // 边框与填充
+  --el-border-color: #2a303b;
+  --el-border-color-light: #232832;
+  --el-border-color-lighter: #1d2129;
+  --el-border-color-extra-light: #191d24;
+  --el-border-color-hover: #d4924e;
+
+  --el-fill-color: #20252f;
+  --el-fill-color-light: #1a1e26;
+  --el-fill-color-lighter: #161920;
+  --el-fill-color-extra-light: #14171d;
+  --el-fill-color-blank: #12151a;
+  --el-fill-color-dark: #272d38;
+
+  --el-mask-color: rgba(11, 13, 16, 0.82);
+  --el-box-shadow: 0 16px 48px rgba(0, 0, 0, 0.5);
+  --el-box-shadow-light: 0 8px 24px rgba(0, 0, 0, 0.4);
+
+  --el-border-radius-base: 4px;
+  --el-border-radius-small: 2px;
+  --el-border-radius-round: 999px;
+  --el-font-family: var(--mc-font-body);
+  --el-font-size-base: 14px;
+  --el-disabled-bg-color: #181b21;
+  --el-disabled-text-color: #555d69;
+  --el-disabled-border-color: #262b34;
+}
+
+// ---------- 按钮：硬朗、微切角、字距拉开 ----------
+.el-button {
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  border-radius: var(--mc-radius-sm);
+  transition: all 0.25s var(--mc-ease);
+
+  &--primary {
+    --el-button-bg-color: var(--mc-copper);
+    --el-button-border-color: var(--mc-copper);
+    --el-button-text-color: #14100b;
+    --el-button-hover-bg-color: var(--mc-copper-light);
+    --el-button-hover-border-color: var(--mc-copper-light);
+    --el-button-active-bg-color: var(--mc-copper-dark);
+    font-weight: 600;
+    box-shadow: 0 4px 18px rgba(212, 146, 78, 0.18);
+
+    &:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 8px 24px rgba(212, 146, 78, 0.28);
+    }
+  }
+
+  &--default {
+    --el-button-bg-color: transparent;
+    --el-button-border-color: var(--mc-line-light);
+    --el-button-text-color: var(--mc-ivory);
+    --el-button-hover-bg-color: var(--mc-copper-glow);
+    --el-button-hover-border-color: var(--mc-copper);
+    --el-button-hover-text-color: var(--mc-copper-light);
+  }
+
+  &.is-text, &.is-link {
+    --el-button-hover-text-color: var(--mc-copper-light);
+  }
+}
+
+// ---------- 卡片 ----------
+.el-card {
+  --el-card-bg-color: var(--mc-charcoal);
+  --el-card-border-color: var(--mc-line);
+  border-radius: var(--mc-radius-md);
+  color: var(--mc-ivory);
+}
+
+// ---------- 输入框 / 下拉选择 ----------
+.el-input__wrapper,
+.el-select__wrapper,
+.el-textarea__inner {
+  background-color: var(--mc-slate) !important;
+  box-shadow: 0 0 0 1px var(--mc-line) inset !important;
+  border-radius: var(--mc-radius-sm);
+
+  &.is-focus,
+  &:hover {
+    box-shadow: 0 0 0 1px var(--mc-copper) inset !important;
+  }
+}
+
+.el-select-dropdown,
+.el-picker-panel,
+.el-popper.is-light {
+  background: var(--mc-slate) !important;
+  border: 1px solid var(--mc-line-light) !important;
+}
+
+// ---------- 标签 ----------
+.el-tag {
+  border-radius: var(--mc-radius-xs);
+  font-weight: 500;
+  letter-spacing: 0.02em;
+
+  &--primary {
+    --el-tag-bg-color: var(--mc-copper-glow);
+    --el-tag-border-color: var(--mc-copper-border);
+    --el-tag-text-color: var(--mc-copper-light);
+  }
+}
+
+// ---------- 步骤条 / 时间线 ----------
+.el-steps {
+  --el-steps-border-color: var(--mc-line);
+}
+
+.el-step__title {
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  &.is-process { color: var(--mc-copper-light); }
+  &.is-finish { color: var(--mc-ivory); }
+}
+
+.el-step__head {
+  &.is-process { color: var(--mc-copper); border-color: var(--mc-copper); }
+  &.is-finish { color: var(--mc-copper); border-color: var(--mc-copper); }
+}
+
+.el-step__line {
+  background-color: var(--mc-line);
+}
+
+.el-timeline-item__tail {
+  border-left-color: var(--mc-line);
+}
+
+// ---------- 进度条 ----------
+.el-progress-bar__outer {
+  background-color: var(--mc-elevated) !important;
+}
+
+// ---------- 单选按钮组（筛选器） ----------
+.el-radio-button {
+  --el-radio-button-checked-bg-color: var(--mc-copper-glow);
+  --el-radio-button-checked-text-color: var(--mc-copper-light);
+  --el-radio-button-checked-border-color: var(--mc-copper);
+  --el-radio-button-bg-color: var(--mc-charcoal);
+  --el-radio-button-border-color: var(--mc-line);
+}
+
+// ---------- 抽屉与弹窗 ----------
+.el-drawer,
+.el-dialog {
+  background-color: var(--mc-charcoal) !important;
+  border: 1px solid var(--mc-line);
+  --el-dialog-bg-color: var(--mc-charcoal);
+  --el-drawer-bg-color: var(--mc-charcoal);
+}
+
+.el-drawer__header,
+.el-dialog__header {
+  margin-bottom: 0 !important;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--mc-line);
+  color: var(--mc-ivory);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+// ---------- 分页 ----------
+.el-pagination {
+  --el-pagination-bg-color: var(--mc-slate);
+  --el-pagination-button-disabled-bg-color: var(--mc-charcoal);
+  --el-pagination-hover-color: var(--mc-copper-light);
+  button.is-active, .el-pager li.is-active {
+    background-color: var(--mc-copper-glow) !important;
+    color: var(--mc-copper-light) !important;
+    border: 1px solid var(--mc-copper-border);
+  }
+}
+
+// ---------- 消息提示 ----------
+.el-message {
+  background-color: var(--mc-elevated) !important;
+  border-color: var(--mc-copper-border) !important;
+  color: var(--mc-ivory) !important;
+}

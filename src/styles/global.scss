@@ -1,0 +1,187 @@
+@use './tokens.scss';
+@use './element-theme.scss';
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background-color: var(--mc-obsidian);
+  color: var(--mc-ivory);
+  font-family: var(--mc-font-body);
+  -webkit-font-smoothing: antialiased;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse 80% 50% at 50% -10%, rgba(212, 146, 78, 0.07), transparent),
+    var(--mc-obsidian);
+}
+
+// 细腻的胶片噪点纹理，提升暗夜质感
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+#app {
+  min-height: 100vh;
+}
+
+h1, h2, h3, h4, h5, p {
+  margin: 0;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font-family: inherit;
+}
+
+::selection {
+  background: var(--mc-copper);
+  color: #14100b;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--mc-obsidian);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--mc-line-light);
+  border-radius: 4px;
+  &:hover {
+    background: var(--mc-copper-dark);
+  }
+}
+
+// ---------- 通用布局容器 ----------
+.mc-container {
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 32px;
+}
+
+.mc-section {
+  padding: 72px 0;
+}
+
+// ---------- 品牌通用元素 ----------
+.mc-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--mc-font-serif);
+  font-size: 12px;
+  font-style: italic;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--mc-copper);
+
+  &::before {
+    content: '';
+    display: inline-block;
+    width: 28px;
+    height: 1px;
+    background: var(--mc-copper);
+  }
+}
+
+.mc-display-title {
+  font-family: var(--mc-font-display);
+  font-weight: 800;
+  font-size: clamp(28px, 4vw, 48px);
+  line-height: 1.15;
+  letter-spacing: 0.02em;
+  color: var(--mc-ivory);
+}
+
+.mc-serif-accent {
+  font-family: var(--mc-font-serif);
+  font-style: italic;
+  color: var(--mc-copper-light);
+  font-weight: 400;
+}
+
+.mc-outline-number {
+  font-family: var(--mc-font-display);
+  font-weight: 900;
+  color: transparent;
+  -webkit-text-stroke: 1px var(--mc-line-light);
+  line-height: 1;
+  user-select: none;
+}
+
+.mc-card {
+  position: relative;
+  background: var(--mc-charcoal);
+  border: 1px solid var(--mc-line);
+  border-radius: var(--mc-radius-md);
+  padding: 24px;
+  transition: border-color 0.3s var(--mc-ease), transform 0.3s var(--mc-ease), box-shadow 0.3s var(--mc-ease);
+
+  &:hover {
+    border-color: var(--mc-line-light);
+  }
+
+  &--interactive:hover {
+    transform: translateY(-4px);
+    border-color: var(--mc-copper-border);
+    box-shadow: var(--mc-shadow-card), var(--mc-shadow-glow);
+  }
+}
+
+// 斜切角机能标签
+.mc-slash-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--mc-copper-light);
+  background: var(--mc-copper-glow);
+  border-left: 2px solid var(--mc-copper);
+  clip-path: polygon(0 0, 100% 0, calc(100% - 6px) 100%, 0 100%);
+}
+
+// 页面切换动画
+.page-enter-active,
+.page-leave-active {
+  transition: opacity 0.28s var(--mc-ease), transform 0.28s var(--mc-ease);
+}
+.page-enter-from {
+  opacity: 0;
+  transform: translateY(12px);
+}
+.page-leave-to {
+  opacity: 0;
+  transform: translateY(-8px);
+}
+
+@media (max-width: 768px) {
+  .mc-container {
+    padding: 0 18px;
+  }
+  .mc-section {
+    padding: 44px 0;
+  }
+}

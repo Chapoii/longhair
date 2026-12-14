@@ -1,0 +1,50 @@
+// ==========================================
+// MANE · 蓄 —— 品牌 VI 设计令牌 (Design Tokens)
+// 风格：暗夜绅士 / 矿物大地色 /  Editorial 杂志质感
+// ==========================================
+
+:root {
+  // 1. 基础底色（曜石黑阶）
+  --mc-obsidian: #0b0d10;
+  --mc-charcoal: #12151a;
+  --mc-slate: #191d24;
+  --mc-elevated: #20252f;
+  --mc-line: #2a303b;
+  --mc-line-light: #3d4553;
+
+  // 2. 文字色阶（暖米白 + 银灰）
+  --mc-ivory: #f2efe9;
+  --mc-silver: #a3aab5;
+  --mc-muted: #6b7482;
+
+  // 3. 品牌主色（熔岩铜 / 琥珀金）
+  --mc-copper: #d4924e;
+  --mc-copper-light: #e6ad6c;
+  --mc-copper-dark: #a96f32;
+  --mc-copper-glow: rgba(212, 146, 78, 0.14);
+  --mc-copper-border: rgba(212, 146, 78, 0.38);
+
+  // 4. 三阶段专属色
+  --mc-stage-1: #d9a05b; // 短发期 · 琥珀金（破土）
+  --mc-stage-2: #7e93b0; // 中长发期 · 岩蓝（磨砺）
+  --mc-stage-3: #c87d5a; // 长发期 · 赤铜（锋芒）
+
+  // 5. 功能色
+  --mc-success: #7d9b86;
+  --mc-danger: #c96a5a;
+  --mc-info: #7e93b0;
+
+  // 6. 字体系统
+  --mc-font-display: "Arial Narrow", "Haettenschweiler", "Impact", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --mc-font-serif: "Georgia", "Times New Roman", "Songti SC", "SimSun", serif;
+  --mc-font-body: "PingFang SC", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  // 7. 圆角、阴影与动效
+  --mc-radius-xs: 2px;
+  --mc-radius-sm: 4px;
+  --mc-radius-md: 8px;
+  --mc-radius-lg: 16px;
+  --mc-shadow-card: 0 12px 32px rgba(0, 0, 0, 0.36);
+  --mc-shadow-glow: 0 0 48px rgba(212, 146, 78, 0.1);
+  --mc-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
